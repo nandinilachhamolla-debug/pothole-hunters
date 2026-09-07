@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pothole Detection and Road Safety</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Leaflet Map CSS -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet/dist/leaflet.css"
+    >
+</head>
+
+<body>
+
+    <header>
+        <h1>🚧 Pothole Detection & Road Safety</h1>
+        <p>Report potholes and help make roads safer.</p>
+    </header>
+
+    <!-- Location Section -->
+    <section>
+        <h2>📍 Your Location</h2>
+
+        <button type="button" onclick="getLocation()">
+            📍 Get My Location
+        </button>
+
+        <p id="location">
+            Location not detected yet.
+        </p>
+    </section>
+
+
+    <!-- Map Section -->
+    <section>
+        <h2>🗺️ Pothole Map</h2>
+
+        <!-- IMPORTANT: only ONE map ID -->
+        <div id="map"></div>
+    </section>
+
+
+    <!-- Reporting Section -->
+    <section>
+
+        <h2>🚧 Report a Pothole</h2>
+
+        <!-- Language -->
+        <label for="language">
+            Select Language:
+        </label>
+
+        <select id="language">
+            <option value="en-IN">English</option>
+            <option value="te-IN">Telugu</option>
+            <option value="hi-IN">Hindi</option>
+        </select>
+
+        <br><br>
+
+
+        <!-- Road Name -->
+        <label for="road">
+            Road Name:
+        </label>
+
+        <input
+            type="text"
+            id="road"
+            placeholder="Enter road name"
+        >
+
+        <br><br>
+
+
+        <!-- Description -->
+        <label for="description">
+            Pothole Description:
+        </label>
+
+        <input
+            type="text"
+            id="description"
+            placeholder="Describe the pothole"
+        >
+
+        <br><br>
+
+
+        <!-- Voice -->
+        <button
+            type="button"
+            onclick="startVoice()"
+        >
+            🎤 Speak Description
+        </button>
+
+        <br><br>
+
+
+        <!-- Photo -->
+        <label for="photo">
+            Upload Photo:
+        </label>
+
+        <input
+            type="file"
+            id="photo"
+            accept="image/*"
+        >
+
+        <br><br>
+
+
+        <!-- Submit -->
+        <button
+            type="button"
+            onclick="submitReport()"
+        >
+            🚨 Submit Report
+        </button>
+
+    </section>
+
+
+    <!-- Status -->
+    <section>
+
+        <h2>📢 Report Status</h2>
+
+        <p id="status">
+            No report submitted yet.
+        </p>
+
+    </section>
+
+
+    <!-- Road Safety -->
+    <section>
+
+        <h2>🛡️ Road Safety Tips</h2>
+
+        <ul>
+            <li>Drive slowly on damaged roads.</li>
+            <li>Maintain a safe distance from other vehicles.</li>
+            <li>Report potholes immediately.</li>
+            <li>Follow traffic rules.</li>
+            <li>Be extra careful during rain.</li>
+        </ul>
+
+    </section>
+
+
+    <!-- Leaflet Map JavaScript -->
+    <script
+        src="https://unpkg.com/leaflet/dist/leaflet.js">
+    </script>
+
+    <!-- Your JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>

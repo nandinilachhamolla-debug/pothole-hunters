@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Pothole Detection Alarm</title>
+
+<style>
+body{
+font-family: Arial;
+text-align:center;
+background:#f2f2f2;
+}
+
+.container{
+margin-top:100px;
+}
+
+button{
+padding:10px 20px;
+font-size:18px;
+background:red;
+color:white;
+border:none;
+border-radius:5px;
+}
+
+#alertBox{
+margin-top:20px;
+font-size:22px;
+color:red;
+font-weight:bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🚧 Smart Pothole Detection System</h1>
+
+<input type="file" id="imageUpload">
+
+<br><br>
+
+<button onclick="detectPothole()">Detect Pothole</button>
+
+<div id="alertBox"></div>
+
+<audio id="alarmSound" src="https://www.soundjay.com/button/beep-07.wav"></audio>
+
+</div>
+
+<script>
+
+function detectPothole(){
+
+// Demo condition (replace with AI detection later)
+let potholeDetected = true;
+
+if(potholeDetected){
+
+document.getElementById("alertBox").innerHTML="⚠️ Pothole Detected Ahead!";
+
+document.getElementById("alarmSound").play();
+
+voiceAlert();
+
+}
+
+}
+
+function voiceAlert(){
+
+let message = new SpeechSynthesisUtterance("Warning! Pothole detected ahead");
+
+speechSynthesis.speak(message);
+
+}
+
+</script>
+
+</body>
+</html>
